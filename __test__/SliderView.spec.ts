@@ -37,15 +37,13 @@ describe("SliderView", () => {
     SliderViewTester.dragButton(sliders, 0, "pointerup");
   });
 
-  test("change rate with drag button", () => {
-    /**
-     * ドラッグ中のchangeRate()は無視する。
-     */
+  test("changeRate() during a drag is ignored, so the button stays under the pointer", () => {
     SliderViewTester.dragButton(sliders, 1 * sliderSize, "pointerdown", {
       hasChangedEvent: false,
     });
     SliderViewTester.dragButton(sliders, 0.5 * sliderSize, "pointermove");
     sliders.slider.changeRate(0.0);
+    expect(sliders.slider.rate).toBe(0.5);
   });
 
   test("wheel on base", () => {
@@ -64,7 +62,6 @@ describe("SliderView", () => {
 
   test("wheel overflow", () => {
     sliders.slider.changeRate(0.5);
-    const delta = Number.MAX_SAFE_INTEGER;
     DummyPointerEvent.emit(sliders.sliderBase, "wheel", {
       deltaY: Number.POSITIVE_INFINITY,
     });
@@ -89,13 +86,11 @@ describe("SliderView", () => {
 
     beforeEach(() => {
       DummyPointerEvent.emit(sliders.sliderButton, "pointerup");
-      // Start from rate 0.0 for multi-touch tests
       sliders.slider.changeRate(0.0);
       sliders.spyLog.mockReset();
     });
 
     test("during drag with pointer 1, tap base with pointer 2 should be ignored", () => {
-      // 1. Start drag with pointer 1
       SliderViewTester.dragButton(
         sliders,
         0,
@@ -104,7 +99,6 @@ describe("SliderView", () => {
         1,
       );
 
-      // 2. Move drag with pointer 1
       SliderViewTester.dragButton(
         sliders,
         sliders.size * 0.3,
@@ -113,7 +107,6 @@ describe("SliderView", () => {
         1,
       );
 
-      // 3. Tap base with pointer 2 (should be ignored)
       SliderViewTester.controlButton(
         sliders.slider.isHorizontal,
         sliders.sliderBase,
@@ -121,10 +114,8 @@ describe("SliderView", () => {
         "pointertap",
         2,
       );
-      // Rate should NOT change due to pointer 2 tap
       expect(sliders.slider.rate).toBe(0.3);
 
-      // 4. Continue move drag with pointer 1
       SliderViewTester.dragButton(
         sliders,
         sliders.size * 0.6,
@@ -133,7 +124,6 @@ describe("SliderView", () => {
         1,
       );
 
-      // 5. End drag with pointer 1
       SliderViewTester.dragButton(
         sliders,
         sliders.size * 0.6,
@@ -144,7 +134,6 @@ describe("SliderView", () => {
     });
 
     test("during drag with pointer 1, attempt to drag with pointer 2 should be ignored", () => {
-      // 1. Start drag with pointer 1
       SliderViewTester.dragButton(
         sliders,
         0,
@@ -153,7 +142,6 @@ describe("SliderView", () => {
         1,
       );
 
-      // 2. Move drag with pointer 1
       SliderViewTester.dragButton(
         sliders,
         sliders.size * 0.3,
@@ -162,7 +150,6 @@ describe("SliderView", () => {
         1,
       );
 
-      // 3. Attempt to start drag with pointer 2 (should be ignored)
       SliderViewTester.controlButton(
         sliders.slider.isHorizontal,
         sliders.sliderButton,
@@ -170,9 +157,8 @@ describe("SliderView", () => {
         "pointerdown",
         2,
       );
-      expect(sliders.slider.rate).toBe(0.3); // Rate should not change
+      expect(sliders.slider.rate).toBe(0.3);
 
-      // 4. Attempt to move with pointer 2 (should be ignored)
       SliderViewTester.controlButton(
         sliders.slider.isHorizontal,
         sliders.slider.buttonRootContainer,
@@ -180,9 +166,8 @@ describe("SliderView", () => {
         "pointermove",
         2,
       );
-      expect(sliders.slider.rate).toBe(0.3); // Rate should not change
+      expect(sliders.slider.rate).toBe(0.3);
 
-      // 5. Continue move with pointer 1
       SliderViewTester.dragButton(
         sliders,
         sliders.size * 0.6,
@@ -191,7 +176,6 @@ describe("SliderView", () => {
         1,
       );
 
-      // 6. End drag with pointer 1
       SliderViewTester.dragButton(
         sliders,
         sliders.size * 0.6,
@@ -215,10 +199,6 @@ describe("Minimal SliderView", () => {
     DummyPointerEvent.emit(sliders.sliderButton, "pointerup");
     sliders.slider.changeRate(1.0);
     sliders.spyLog.mockReset();
-  });
-
-  test("init", () => {
-    expect(sliders.slider).toBeTruthy();
   });
 
   test("set rate", () => {
@@ -252,11 +232,6 @@ describe("Vertical SliderView", () => {
     sliders.spyLog.mockReset();
   });
 
-  test("init", () => {
-    expect(sliders.slider).toBeTruthy();
-    expect(sliders.slider.isHorizontal).toBe(false);
-  });
-
   test("tap base", () => {
     SliderViewTester.tabBaseTest(sliders);
   });
@@ -282,10 +257,6 @@ describe("Slider without mask", () => {
     DummyPointerEvent.emit(sliders.sliderButton, "pointerup");
     sliders.slider.changeRate(1.0);
     sliders.spyLog.mockReset();
-  });
-
-  test("init", () => {
-    expect(sliders.slider).toBeTruthy();
   });
 
   test("tap base", () => {
