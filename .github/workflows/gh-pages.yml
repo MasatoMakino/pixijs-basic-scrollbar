@@ -30,7 +30,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v6.2.0
         with:
-          node-version: "20"
+          node-version: "26"
           # A workflow that mints an OIDC token restores no cache.
           package-manager-cache: false
 

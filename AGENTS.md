@@ -74,4 +74,4 @@ Releases are automated via `@masatomakino/release-helper`. Manual version taggin
 
 ## CI
 
-GitHub Actions runs `tsc --noEmit` + `pnpm test` on Node.js 18/20/22. Merges to `main` auto-deploy docs to GitHub Pages.
+GitHub Actions runs `tsc --noEmit` + `pnpm test` on Node.js 22/24/26. Merges to `main` auto-deploy docs to GitHub Pages.
