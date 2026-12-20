@@ -5,3 +5,5 @@
 .vscode/
 CLAUDE.md
 AGENTS.md
+
+pnpm-lock.yaml

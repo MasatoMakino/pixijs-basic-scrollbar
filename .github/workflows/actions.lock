@@ -6,14 +6,17 @@ workflows:
     '.github/workflows/ci_main.yml':
         - 'actions/checkout@v6.0.2'
         - 'actions/setup-node@v6.2.0'
+        - 'pnpm/action-setup@v6.1.1'
     '.github/workflows/gh-pages.yml':
         - 'actions/checkout@v6.0.2'
         - 'actions/deploy-pages@v4.0.5'
         - 'actions/setup-node@v6.2.0'
         - 'actions/upload-pages-artifact@v4.0.0'
+        - 'pnpm/action-setup@v6.1.1'
     '.github/workflows/npm_publish.yml':
         - 'actions/checkout@v6.0.2'
         - 'actions/setup-node@v6.2.0'
+        - 'pnpm/action-setup@v6.1.1'
     '.github/workflows/verify-lockfile.yml':
         - 'actions/checkout@v6.0.2'
 dependencies:
@@ -44,3 +47,8 @@ dependencies:
         repo_id: 496012378
         uses:
             - 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02'
+    'pnpm/action-setup@v6.1.1':
+        ref: 'v6.1.1'
+        commit: 'sha1-73e46992e05b19abd31f2f3c20e0e7370d762115'
+        owner_id: 21320719
+        repo_id: 262289747
