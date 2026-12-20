@@ -7,5 +7,4 @@ trustPolicyExclude:
   - "undici-types@6.21.0"
 allowBuilds:
   edgedriver: false
-  esbuild: false
   geckodriver: false
