@@ -3,6 +3,7 @@
   "version": "0.12.2",
   "description": "Scrollbar modules for pixi.js",
   "type": "module",
+  "packageManager": "pnpm@12.16.1",
   "exports": {
     ".": {
       "import": {
@@ -39,19 +40,20 @@
     "pixi.js": "^8.2.5",
     "prettier": "^3.3.3",
     "typedoc": "^0.28.0",
-    "typescript": "^5.5.4"
+    "typescript": "^5.5.4",
+    "vitest": "4.0.18"
   },
   "scripts": {
     "test": "vitest --run",
     "coverage": "vitest --coverage --run",
     "pre-commit": "prettier --write --ignore-unknown",
-    "start:dev": "npm run server & npm run watch:tsc & npm run watch:demo",
-    "build": "npm run buildTS && npm run demo && npm run typedocs",
-    "demo": "npx @masatomakino/gulptask-demo-page --compileModule es2020",
+    "start:dev": "pnpm run server & pnpm run watch:tsc & pnpm run watch:demo",
+    "build": "pnpm run buildTS && pnpm run demo && pnpm run typedocs",
+    "demo": "gulptask-demo-page --compileModule es2020",
     "buildTS": "tsc",
     "typedocs": "typedoc --out ./docs/api src/index.ts",
     "server": "browser-sync ./docs/demo -w --port 3000 --no-open",
-    "watch:demo": "npm run demo -- -W",
+    "watch:demo": "pnpm run demo -W",
     "watch:tsc": "tsc -W --incremental"
   },
   "bugs": {

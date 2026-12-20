@@ -8,28 +8,28 @@ All commands run inside the DevContainer.
 
 ```bash
 # Install dependencies (also runs automatically via postCreateCommand)
-devcontainer exec --workspace-folder . npm ci
+devcontainer exec --workspace-folder . pnpm install --frozen-lockfile
 
 # Build everything (TypeScript + demo pages + API docs)
-devcontainer exec --workspace-folder . npm run build
+devcontainer exec --workspace-folder . pnpm run build
 
 # Build TypeScript only (outputs to esm/)
-devcontainer exec --workspace-folder . npm run buildTS
+devcontainer exec --workspace-folder . pnpm run buildTS
 
 # Type check without emitting
-devcontainer exec --workspace-folder . npx tsc --noEmit
+devcontainer exec --workspace-folder . pnpm exec tsc --noEmit
 
 # Start dev server (browser-sync + tsc watch + demo watch)
-devcontainer exec --workspace-folder . npm run start:dev
+devcontainer exec --workspace-folder . pnpm run start:dev
 
 # Run tests (Vitest in browser mode with headless Chromium)
-devcontainer exec --workspace-folder . npm test
+devcontainer exec --workspace-folder . pnpm test
 
 # Run a single test file
-devcontainer exec --workspace-folder . npm test -- __test__/SliderView.spec.ts
+devcontainer exec --workspace-folder . pnpm test __test__/SliderView.spec.ts
 
 # Coverage report
-devcontainer exec --workspace-folder . npm run coverage
+devcontainer exec --workspace-folder . pnpm run coverage
 ```
 
 Each worktree has its own DevContainer. In a new worktree, run `devcontainer up --workspace-folder .` once before the other commands.
@@ -74,4 +74,4 @@ Releases are automated via `@masatomakino/release-helper`. Manual version taggin
 
 ## CI
 
-GitHub Actions runs `tsc --noEmit` + `npm test` on Node.js 18/20/22. Merges to `main` auto-deploy docs to GitHub Pages.
+GitHub Actions runs `tsc --noEmit` + `pnpm test` on Node.js 18/20/22. Merges to `main` auto-deploy docs to GitHub Pages.
