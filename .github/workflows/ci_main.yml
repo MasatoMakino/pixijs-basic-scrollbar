@@ -30,4 +30,6 @@ jobs:
           cache: "pnpm"
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec tsc --noEmit
-      - run: pnpm test
+      # extract-zip, which WebdriverIO 9 uses to unpack a downloaded driver, hangs
+      # on Node.js 26. The driver of the runner image needs no download.
+      - run: CHROMEDRIVER_BIN="$CHROMEWEBDRIVER/chromedriver" pnpm test

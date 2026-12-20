@@ -1,8 +1,8 @@
 import { webdriverio } from "@vitest/browser-webdriverio";
 import { defineConfig } from "vitest/config";
 
-// The DevContainer sets both to the Debian packages. CI leaves them unset and
-// uses the runner's Chrome with a driver that WebdriverIO downloads.
+// The DevContainer sets both to the Debian packages. CI sets only the driver,
+// to the one in the runner image, and uses the runner's Chrome.
 const chromeBinary = process.env.CHROME_BIN;
 const chromedriverBinary = process.env.CHROMEDRIVER_BIN;
 
