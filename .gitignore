@@ -114,3 +114,14 @@ esm/
 .conductor/
 .agent-prompts/
 AGENT_PROGRESS.yaml
+
+# AI agent harness files
+**/.claude/**/*.local.*
+CLAUDE.local.md
+**/.devin/**/*.local.*
+AGENTS.local.md
+**/.qwen/**/*.local.*
+AGENTS.override.md
+.aider.chat.history.md
+.aider.input.history
+.aider.llm.history
