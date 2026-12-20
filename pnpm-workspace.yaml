@@ -4,8 +4,6 @@ trustPolicy: no-downgrade
 # have no provenance, although earlier releases of the same packages have it.
 # Remove an entry when pnpm-lock.yaml no longer holds its version.
 trustPolicyExclude:
-  - "@wdio/logger@9.18.0"
-  - "@wdio/repl@9.16.2"
   - "semver@6.3.1"
   - "ua-parser-js@1.0.41"
   - "undici-types@6.21.0"
