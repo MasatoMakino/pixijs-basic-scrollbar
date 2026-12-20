@@ -8,6 +8,7 @@ const chromedriverBinary = process.env.CHROMEDRIVER_BIN;
 
 export default defineConfig({
   test: {
+    isolate: false,
     browser: {
       enabled: true,
       provider: webdriverio({
@@ -28,7 +29,6 @@ export default defineConfig({
         },
       }),
       headless: true,
-      isolate: false,
       instances: [{ browser: "chrome" }],
     },
     coverage: {
