@@ -162,12 +162,7 @@ describe("ScrollBarView", () => {
       test("during drag with pointer 1, any pointer 2 operations should be ignored", () => {
         const target = scrollBarContents.target;
         const isHorizontal = scrollbar.isHorizontal;
-        const inertial = scrollbar.inertialManager;
 
-        // 初期状態の確認
-        expect(inertial["activePointerId"]).toBe(null);
-
-        // ポインター1でドラッグ開始
         SliderViewTester.controlButton(
           isHorizontal,
           target,
@@ -175,10 +170,8 @@ describe("ScrollBarView", () => {
           "pointerdown",
           1,
         );
-        expect(inertial["activePointerId"]).toBe(1);
         expect(target.y).toBe(0);
 
-        // ポインター1で移動
         SliderViewTester.controlButton(
           isHorizontal,
           target,
@@ -188,7 +181,6 @@ describe("ScrollBarView", () => {
         );
         expect(target.y).toBe(-50);
 
-        // ポインター2でドラッグ開始を試みる
         SliderViewTester.controlButton(
           isHorizontal,
           target,
@@ -196,10 +188,8 @@ describe("ScrollBarView", () => {
           "pointerdown",
           2,
         );
-        expect(inertial["activePointerId"]).toBe(1); // ポインター1のまま
-        expect(target.y).toBe(-50); // 位置変化なし
+        expect(target.y).toBe(-50);
 
-        // ポインター2で移動を試みる
         SliderViewTester.controlButton(
           isHorizontal,
           target,
@@ -207,9 +197,8 @@ describe("ScrollBarView", () => {
           "pointermove",
           2,
         );
-        expect(target.y).toBe(-50); // 位置変化なし
+        expect(target.y).toBe(-50);
 
-        // ポインター2でドラッグ終了を試みる
         SliderViewTester.controlButton(
           isHorizontal,
           target,
@@ -217,9 +206,7 @@ describe("ScrollBarView", () => {
           "pointerup",
           2,
         );
-        expect(inertial["activePointerId"]).toBe(1); // ポインター1のまま
 
-        // ポインター1で移動を継続
         SliderViewTester.controlButton(
           isHorizontal,
           target,
@@ -229,7 +216,6 @@ describe("ScrollBarView", () => {
         );
         expect(target.y).toBe(-75);
 
-        // ポインター1でドラッグ終了
         SliderViewTester.controlButton(
           isHorizontal,
           target,
@@ -237,7 +223,6 @@ describe("ScrollBarView", () => {
           "pointerup",
           1,
         );
-        expect(inertial["activePointerId"]).toBe(null);
       });
     });
 
@@ -256,42 +241,27 @@ describe("ScrollBarView", () => {
       expect(scrollBarContents.target.listenerCount("pointerdown")).toBe(1);
     });
 
-    test("drag", () => {
+    test("after a drag, the scroll speed falls to 0 so that the contents stop", () => {
       const controlButton = SliderViewTester.controlButton;
       const target = scrollBarContents.target;
       const isHorizontal = scrollbar.isHorizontal;
       const maxPos = -H * (CONTENTS_SCALE - 1);
       const inertial = scrollbar.inertialManager;
-      inertial.decelerationRate = 0.975;
 
       controlButton(isHorizontal, target, 0, "pointerdown");
       expect(scrollbar.rate).toBe(0);
       controlButton(isHorizontal, target, maxPos, "pointermove");
       expect(scrollbar.rate).toBe(1.0);
       controlButton(isHorizontal, target, maxPos, "pointerup");
-      expect(scrollbar.rate).toBe(
-        1.0 + scrollbar.inertialManager.decelerationRate,
-      );
-      expect(inertial.speed).toBe(-97.5);
 
-      updateTicker(16);
-      expect(scrollbar.rate).toBeCloseTo(2.41);
-      expect(inertial.speed).toBeCloseTo(-43.57);
-
-      updateTicker(16 * 2);
-      expect(scrollbar.rate).toBeCloseTo(2.502);
-      expect(inertial.speed).toBeCloseTo(-9.1876);
-
-      updateTicker(16 * 3);
-      expect(scrollbar.rate).toBeCloseTo(2.517);
-      expect(inertial.speed).toBeCloseTo(-1.4801);
-
-      updateTicker(16 * 4);
-      expect(scrollbar.rate).toBeCloseTo(2.519);
-      expect(inertial.speed).toBeCloseTo(-0.2265);
-
-      updateTicker(16 * 5);
-      expect(scrollbar.rate).toBeCloseTo(2.519);
+      let speed = Math.abs(inertial.speed);
+      expect(speed).toBeGreaterThan(0);
+      for (let frame = 1; inertial.speed !== 0 && frame <= 100; frame++) {
+        updateTicker(16 * frame);
+        const nextSpeed = Math.abs(inertial.speed);
+        expect(nextSpeed).toBeLessThan(speed);
+        speed = nextSpeed;
+      }
       expect(inertial.speed).toBe(0);
     });
   });

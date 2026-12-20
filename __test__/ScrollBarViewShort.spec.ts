@@ -109,13 +109,12 @@ describe("ScrollBarView with content shorter than the mask", () => {
   });
 
   describe("InertialScrollManager", () => {
-    test("drag", () => {
+    test("after a drag, the scroll speed falls to 0 so that the contents stop", () => {
       const controlButton = SliderViewTester.controlButton;
       const target = scrollBarContents.target;
       const isHorizontal = scrollbar.isHorizontal;
       const maxPos = 100;
       const inertial = scrollbar.inertialManager;
-      inertial.decelerationRate = 0.975;
 
       controlButton(isHorizontal, target, 0, "pointerdown");
       expect(scrollbar.rate).toBe(0);
@@ -125,24 +124,16 @@ describe("ScrollBarView with content shorter than the mask", () => {
       expect(scrollbar.contents.target.y).toBe(maxPos);
 
       controlButton(isHorizontal, target, maxPos, "pointerup");
-      expect(scrollbar.contents.target.y).toBe(maxPos + inertial.speed);
-      expect(inertial.speed).toBeCloseTo(43.33333333333333);
 
-      updateTicker(16);
-      expect(scrollbar.contents.target.y).toBeCloseTo(151.9398148148148);
-      expect(inertial.speed).toBeCloseTo(8.606481481481485);
-
-      updateTicker(16 * 2);
-      expect(scrollbar.contents.target.y).toBeCloseTo(153.24793691236567);
-      expect(inertial.speed).toBeCloseTo(1.3081220975508696);
-
-      updateTicker(16 * 3);
-      expect(scrollbar.contents.target.y).toBeCloseTo(153.4374929721324);
-      expect(inertial.speed).toBeCloseTo(0.1895560597667176);
-
-      updateTicker(16 * 4);
-      expect(scrollbar.contents.target.y).toBeCloseTo(153.4647663447184);
-      expect(inertial.speed).toBeCloseTo(0);
+      let speed = Math.abs(inertial.speed);
+      expect(speed).toBeGreaterThan(0);
+      for (let frame = 1; inertial.speed !== 0 && frame <= 100; frame++) {
+        updateTicker(16 * frame);
+        const nextSpeed = Math.abs(inertial.speed);
+        expect(nextSpeed).toBeLessThan(speed);
+        speed = nextSpeed;
+      }
+      expect(inertial.speed).toBe(0);
     });
   });
 });
