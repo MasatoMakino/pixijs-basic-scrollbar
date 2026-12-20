@@ -19,7 +19,7 @@ devcontainer exec --workspace-folder . pnpm run buildTS
 # Type check without emitting
 devcontainer exec --workspace-folder . pnpm exec tsc --noEmit
 
-# Start dev server (browser-sync + tsc watch + demo watch)
+# Start dev server (demo-showcase + tsc watch)
 devcontainer exec --workspace-folder . pnpm run start:dev
 
 # Run tests (Vitest in browser mode with headless Chromium)
@@ -60,7 +60,7 @@ StepBarView             - Discrete step indicator (separate from slider hierarch
 
 - `src/` — Library source (SliderView at root, ScrollBar and StepBar in subdirectories)
 - `__test__/` — Vitest browser tests with generator helpers for test fixtures
-- `demoSrc/` — Demo page JavaScript sources (built with `@masatomakino/gulptask-demo-page`)
+- `demoSrc/` — Demo page JavaScript sources (built with `@masatomakino/demo-showcase`)
 - `esm/` — Build output (ES Modules + declarations)
 - `docs/demo/` — Built demo pages, `docs/api/` — TypeDoc output
 
