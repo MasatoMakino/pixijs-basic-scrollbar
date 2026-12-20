@@ -121,8 +121,6 @@ During scrolling, the ScrollBarContents automatically manages the interactivity 
 
 For more details about event modes, see [PixiJS Interaction Guide](https://pixijs.com/8.x/guides/components/interaction).
 
-[API documents](https://masatomakino.github.io/pixijs-basic-scrollbar/api/)
-
 ### remove from stage
 
 ```js

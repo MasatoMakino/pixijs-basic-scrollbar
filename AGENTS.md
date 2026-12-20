@@ -10,7 +10,7 @@ All commands run inside the DevContainer.
 # Install dependencies (also runs automatically via postCreateCommand)
 devcontainer exec --workspace-folder . pnpm install --frozen-lockfile
 
-# Build everything (TypeScript + demo pages + API docs)
+# Build everything (TypeScript + demo pages)
 devcontainer exec --workspace-folder . pnpm run build
 
 # Build TypeScript only (outputs to esm/)
@@ -62,7 +62,7 @@ StepBarView             - Discrete step indicator (separate from slider hierarch
 - `__test__/` — Vitest browser tests with generator helpers for test fixtures
 - `demoSrc/` — Demo page JavaScript sources (built with `@masatomakino/demo-showcase`)
 - `esm/` — Build output (ES Modules + declarations)
-- `docs/demo/` — Built demo pages, `docs/api/` — TypeDoc output
+- `docs/demo/` — Built demo pages
 
 ## Testing
 
