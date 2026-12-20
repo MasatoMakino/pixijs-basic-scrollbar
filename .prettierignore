@@ -1,0 +1,7 @@
+# The DevContainer mounts these paths read-only.
+.devcontainer/
+.github/
+.claude/
+.vscode/
+CLAUDE.md
+AGENTS.md

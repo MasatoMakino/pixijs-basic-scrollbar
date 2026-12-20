@@ -22,15 +22,17 @@ devcontainer exec --workspace-folder . npx tsc --noEmit
 # Start dev server (browser-sync + tsc watch + demo watch)
 devcontainer exec --workspace-folder . npm run start:dev
 
-# Run tests (Vitest in browser mode with headless Chrome, requires xvfb)
-devcontainer exec --workspace-folder . npm run test:ci
+# Run tests (Vitest in browser mode with headless Chromium)
+devcontainer exec --workspace-folder . npm test
 
-# Run a single test file (requires xvfb-run for headless display)
-devcontainer exec --workspace-folder . bash -c 'xvfb-run --auto-servernum vitest --run __test__/SliderView.spec.ts'
+# Run a single test file
+devcontainer exec --workspace-folder . npm test -- __test__/SliderView.spec.ts
 
-# Coverage report (requires xvfb)
-devcontainer exec --workspace-folder . npm run coverage:ci
+# Coverage report
+devcontainer exec --workspace-folder . npm run coverage
 ```
+
+Each worktree has its own DevContainer. In a new worktree, run `devcontainer up --workspace-folder .` once before the other commands.
 
 ## Architecture
 

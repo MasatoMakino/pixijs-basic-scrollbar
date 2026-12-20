@@ -43,11 +43,8 @@
   },
   "scripts": {
     "test": "vitest --run",
-    "test:ci": "xvfb-run --auto-servernum vitest --run",
     "coverage": "vitest --coverage --run",
-    "coverage:ci": "xvfb-run --auto-servernum vitest --coverage --run",
     "pre-commit": "prettier --write --ignore-unknown",
-    "pre-push": "xvfb-run --auto-servernum vitest --run",
     "start:dev": "npm run server & npm run watch:tsc & npm run watch:demo",
     "build": "npm run buildTS && npm run demo && npm run typedocs",
     "demo": "npx @masatomakino/gulptask-demo-page --compileModule es2020",
