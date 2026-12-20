@@ -42,7 +42,7 @@
     "typedoc": "^0.28.0",
     "typescript": "^5.5.4",
     "vitest": "^5.1.2",
-    "webdriverio": "^9.33.1"
+    "webdriverio": "^10.2.0"
   },
   "scripts": {
     "test": "vitest --run",
