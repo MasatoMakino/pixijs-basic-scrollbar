@@ -1,6 +1,6 @@
 {
   "name": "@masatomakino/pixijs-basic-scrollbar",
-  "version": "0.12.2",
+  "version": "0.12.3",
   "description": "Scrollbar modules for pixi.js",
   "type": "module",
   "packageManager": "pnpm@12.16.1",
